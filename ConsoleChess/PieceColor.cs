@@ -1,3 +1,8 @@
 ﻿namespace ConsoleChess;
 
-enum PieceColor { White, Black, None }
+public enum PieceColor
+{
+    White,
+    Black,
+    None
+}

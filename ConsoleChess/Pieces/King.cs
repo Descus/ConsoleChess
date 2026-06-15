@@ -1,9 +1,10 @@
 ﻿namespace ConsoleChess.Pieces;
 
-public class Rook: Piece
+public class King: Piece
 {
-    public Rook(GridPos pos, PieceColor color) : base(pos, color, PieceType.Rook) { }
-    protected override List<GridPos> PossibleMoves(Grid board)
+    public King(GridPos pos, PieceColor color) : base(pos, color, PieceType.King) { }
+
+    public override List<GridPos> PossibleMoves(Grid board)
     {
         List<GridPos> moves = new();
         for (int df = -1; df <= 1; df++)
@@ -20,9 +21,6 @@ public class Rook: Piece
         }
         return moves;
     }
-
-    protected override void Move(GridPos to)
-    {
-        throw new NotImplementedException();
-    }
+    
+    protected override char Symbol => 'k';
 }

@@ -1,10 +1,10 @@
-﻿namespace ConsoleChess;
+﻿namespace ConsoleChess.Pieces;
 
 public class Pawn : Piece
 {
     public Pawn(GridPos pos, PieceColor color) : base(pos, color, PieceType.Pawn) { }
 
-    protected override List<GridPos> PossibleMoves(Grid board)
+    public override List<GridPos> PossibleMoves(Grid board)
     {
         int dir = Color == PieceColor.White ? 1 : -1;
         List<GridPos> moves = new();
@@ -34,8 +34,15 @@ public class Pawn : Piece
         return moves;
     }
 
-    protected override void Move(GridPos to)
+    protected override char Symbol => 'p';
+
+    public override void Move(Grid board, GridPos to)
     {
-        throw new NotImplementedException();
+        board.Remove(Pos);
+
+        // Promotion (auto-promote to Queen on the last rank)
+        bool promotes = to.Rank == 0 || to.Rank == board.Height;
+        Piece result = promotes ? new Queen(to, Color) : WithPosition(to);
+        board.SetAt(to, result);
     }
 }
